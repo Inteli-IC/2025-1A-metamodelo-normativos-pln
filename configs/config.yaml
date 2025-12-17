@@ -1,5 +1,6 @@
-# ===== PIPELINE ABNT — SANITY CHECK =====
+# Configuração da Pipeline de Classificação de Normativos ABNT
 
+# Diretórios
 directories:
   data_dir: "data"
   raw_pdfs: "data/raw_pdfs"
@@ -7,37 +8,77 @@ directories:
   outputs: "data/outputs"
   models: "models"
 
+# Configurações do OCR
+ocr:
+  dpi: 300
+  languages: ['pt']
+  gpu: true
+  confidence_threshold: 0.5
+  batch_size: 4
+
+# Configurações do modelo BERT
 model:
-  # MUITO mais rápido que o BERT base
-  name: "distilbert-base-multilingual-cased"
+  name: "neuralmind/bert-base-portuguese-cased"
   max_length: 128
+  num_labels: 5  # Requisito, Objetivo, Princípio, Significado, Outros
+  
+# Mapeamento de labels
+labels:
+  label_to_id:
+    "Outros": 0
+    "Requisito(s)": 1
+    "Objetivo": 2
+    "Princípio": 3
+    "Significado": 4
+  id_to_label:
+    0: "Outros"
+    1: "Requisito(s)"
+    2: "Objetivo"
+    3: "Princípio"
+    4: "Significado"
 
+# Hiperparâmetros de treinamento
 training:
-  batch_size: 8          # ↓ menos memória
+  batch_size: 16
   learning_rate: 2.0e-5
-  epochs: 1              # 🔥 PRINCIPAL
-  warmup_steps: 0
-  weight_decay: 0.0
+  epochs: 5
+  warmup_steps: 100
+  weight_decay: 0.01
+  gradient_accumulation_steps: 2
   max_grad_norm: 1.0
-
-  # 🔥 DESLIGA O QUE NÃO PRECISA AGORA
-  early_stopping: false
-  early_stopping_patience: 1
-
-  eval_steps: 1000000    # basicamente nunca avalia
-  save_steps: 1000000    # basicamente nunca salva checkpoint
-  save_total_limit: 1
-
-  use_class_weights: false
-
+  
+  # Early stopping
+  early_stopping: true
+  early_stopping_patience: 3
+  
+  # Avaliação e salvamento
+  eval_steps: 100
+  save_steps: 100
+  save_total_limit: 3
+  
+  # Data augmentation
+  use_mixup: false
+  mixup_alpha: 0.1
+  use_class_weights: true
+  
+  # Dropout
+  use_dropout: true
+  dropout_rate: 0.3
+  
+  # Split
   test_size: 0.2
   random_state: 42
 
+# Pré-processamento
 preprocessing:
   min_text_length: 10
+  remove_urls: true
+  remove_section_numbers: true
+  remove_notes: true
+  normalize_whitespace: true
 
+# Inferência
 inference:
-  strategy: "max_confidence"
   threshold: 0.5
-  batch_size: 16
-  device: "cuda"
+  batch_size: 32
+  device: "cuda"  # ou "cpu"

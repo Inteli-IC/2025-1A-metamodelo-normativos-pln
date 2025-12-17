@@ -17,30 +17,30 @@ def test_imports():
 
     try:
         from src.ocr_processor import PDFOCRProcessor
-        print("✅ ocr_processor importado")
+        print("ocr_processor importado")
     except Exception as e:
-        print(f"❌ Erro ao importar ocr_processor: {e}")
+        print(f"Erro ao importar ocr_processor: {e}")
         return False
 
     try:
         from src.text_preprocessing import TextPreprocessor
-        print("✅ ocr_processor importado")
+        print("ocr_processor importado")
     except Exception as e:
-        print(f"❌ Erro ao importar ocr_processor: {e}")
+        print(f"Erro ao importar ocr_processor: {e}")
         return False
     
     try:
-        from src.pipeline_binary import ABNTPipeline as BinaryPipeline
-        print("✅ model importado")
+        from src.model import BERTClassifier
+        print("model importado")
     except Exception as e:
-        print(f"❌ Erro ao importar model: {e}")
+        print(f"Erro ao importar model: {e}")
         return False
 
     try:
         from src.classification_pipeline import ABNTPipeline
-        print("✅ pipeline importado")
+        print("pipeline importado")
     except Exception as e:
-        print(f"❌ Erro ao importar pipeline: {e}")
+        print(f"Erro ao importar pipeline: {e}")
         return False
 
     return True
@@ -60,11 +60,11 @@ def test_preprocessor():
         assert pre.is_valid_text("Texto válido")
         assert not pre.is_valid_text("abc")
 
-        print("✅ Pré-processador funcionando")
+        print("Pré-processador funcionando")
         return True
 
     except Exception as e:
-        print(f"❌ Erro no pré-processador: {e}")
+        print(f"Erro no pré-processador: {e}")
         return False
 
 
@@ -85,11 +85,11 @@ def test_label_encoder():
         assert encoder.encode("Requisito(s)") == 1
         assert encoder.decode(1) == "Requisito(s)"
 
-        print("✅ LabelEncoder funcionando")
+        print("LabelEncoder funcionando")
         return True
 
     except Exception as e:
-        print(f"❌ Erro no label encoder: {e}")
+        print(f"Erro no label encoder: {e}")
         return False
 
 
@@ -106,11 +106,11 @@ def test_pipeline_init():
         assert pipeline.label_encoder
         assert pipeline.config
 
-        print("✅ Pipeline inicializada")
+        print("Pipeline inicializada")
         return True
 
     except Exception as e:
-        print(f"❌ Erro ao inicializar pipeline: {e}")
+        print(f"Erro ao inicializar pipeline: {e}")
         return False
 
 
@@ -134,7 +134,7 @@ def run_all():
     ]
 
     print("\nRESULTADO FINAL:")
-    print("✅ SUCESSO" if all(results) else "❌ FALHOU")
+    print("SUCESSO" if all(results) else "FALHOU")
 
 
 if __name__ == "__main__":

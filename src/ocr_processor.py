@@ -77,14 +77,14 @@ class PDFOCRProcessor:
         
         # Se extraiu texto suficiente, retorna
         if len(text_pymupdf.strip()) > 100:
-            logger.info(f"✓ Texto extraído com PyMuPDF ({len(text_pymupdf)} caracteres)")
+            logger.info(f"Texto extraído com PyMuPDF ({len(text_pymupdf)} caracteres)")
             return text_pymupdf
         
         # Tentativa 2: OCR (para PDFs escaneados ou com pouco texto)
         if use_ocr_fallback:
             logger.info("Texto insuficiente com PyMuPDF, usando OCR...")
             text_ocr = self._extract_with_ocr(pdf_path)
-            logger.info(f"✓ Texto extraído com OCR ({len(text_ocr)} caracteres)")
+            logger.info(f"Texto extraído com OCR ({len(text_ocr)} caracteres)")
             return text_ocr
         
         return text_pymupdf
@@ -175,7 +175,7 @@ class PDFOCRProcessor:
                     f.write(text)
                 
                 elapsed = time.time() - start_time
-                logger.info(f"✓ Salvo em: {txt_path} ({elapsed:.2f}s)")
+                logger.info(f"Salvo em: {txt_path} ({elapsed:.2f}s)")
                 
                 results[pdf_file.name] = str(txt_path)
                 
@@ -183,7 +183,7 @@ class PDFOCRProcessor:
                 logger.error(f"✗ Erro ao processar {pdf_file.name}: {e}")
                 continue
         
-        logger.info(f"\n✓ Processamento concluído: {len(results)}/{len(pdf_files)} arquivos")
+        logger.info(f"\nProcessamento concluído: {len(results)}/{len(pdf_files)} arquivos")
         return results
 
 

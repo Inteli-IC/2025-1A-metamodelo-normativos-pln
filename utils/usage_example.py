@@ -45,14 +45,14 @@ def exemplo_classificacao_simples():
     }
     
     # Classifica cada seção
-    print("📋 Classificando seções do normativo...\n")
+    print("Classificando seções do normativo...\n")
     
     for nome_secao, texto in textos_exemplo.items():
         classificacao = pipeline.step4_inference([texto])[0]
         
         print(f"🔹 {nome_secao}")
         print(f"   Texto: {texto[:100]}...")
-        print(f"   ➡️  Classificação: {classificacao}\n")
+        print(f"   Classificação: {classificacao}\n")
 
 
 def exemplo_processamento_lote():
@@ -90,7 +90,7 @@ def exemplo_processamento_lote():
     
     df = pd.DataFrame(dados)
     
-    print("📊 Dataset original:")
+    print("Dataset original:")
     print(df.to_string(index=False))
     print()
     
@@ -98,16 +98,16 @@ def exemplo_processamento_lote():
     pipeline = ABNTPipeline()
     
     # Classifica todos os conteúdos
-    print("🔮 Classificando conteúdos...\n")
+    print("Classificando conteúdos...\n")
     df['classificacao'] = pipeline.step4_inference(df['conteudo'].tolist())
     
     # Mostra resultados
-    print("📊 Resultados da classificação:")
+    print("Resultados da classificação:")
     print(df[['secao', 'titulo', 'classificacao']].to_string(index=False))
     print()
     
     # Estatísticas
-    print("📈 Distribuição de classificações:")
+    print("Distribuição de classificações:")
     for classe, count in df['classificacao'].value_counts().items():
         print(f"   {classe}: {count} ({100*count/len(df):.1f}%)")
     
@@ -183,7 +183,7 @@ def exemplo_relatorio_por_categoria():
     # Imprime por categoria
     for categoria in ['Objetivo', 'Requisito(s)', 'Significado', 'Princípio', 'Outros']:
         if categoria in categorias:
-            print(f"\n📌 {categoria.upper()}")
+            print(f"\n{categoria.upper()}")
             print(f"{'─' * 58}")
             
             for secao in categorias[categoria]:
@@ -192,7 +192,7 @@ def exemplo_relatorio_por_categoria():
     
     # Resumo
     print(f"\n{'━' * 60}")
-    print(f"📊 RESUMO")
+    print(f"RESUMO")
     print(f"{'━' * 60}")
     print(f"Total de seções: {len(normativo['Secoes'])}")
     for categoria, secoes in categorias.items():
@@ -218,7 +218,7 @@ def exemplo_exportar_resultados():
     # 1. CSV
     csv_path = output_dir / "classificacao_resultado.csv"
     df.to_csv(csv_path, index=False, encoding='utf-8-sig')
-    print(f"✅ CSV salvo: {csv_path}")
+    print(f"CSV salvo: {csv_path}")
     
     # 2. Excel com formatação
     excel_path = output_dir / "classificacao_resultado.xlsx"
@@ -230,7 +230,7 @@ def exemplo_exportar_resultados():
         stats.columns = ['Classificação', 'Quantidade']
         stats.to_excel(writer, sheet_name='Estatísticas', index=False)
     
-    print(f"✅ Excel salvo: {excel_path}")
+    print(f"Excel salvo: {excel_path}")
     
     # 3. JSON estruturado
     json_path = output_dir / "classificacao_resultado.json"
@@ -248,9 +248,9 @@ def exemplo_exportar_resultados():
     with open(json_path, 'w', encoding='utf-8') as f:
         json.dump(resultado_json, f, ensure_ascii=False, indent=2)
     
-    print(f"✅ JSON salvo: {json_path}")
+    print(f"JSON salvo: {json_path}")
     
-    print(f"\n📁 Todos os resultados salvos em: {output_dir.absolute()}")
+    print(f"\nTodos os resultados salvos em: {output_dir.absolute()}")
 
 
 def main():
@@ -280,14 +280,14 @@ def main():
         exemplo_exportar_resultados()
         
         print("\n" + "="*60)
-        print("✅ TODOS OS EXEMPLOS EXECUTADOS COM SUCESSO!")
+        print("TODOS OS EXEMPLOS EXECUTADOS COM SUCESSO!")
         print("="*60)
-        print("\n💡 Dica: Adapte estes exemplos para seu caso de uso específico.")
-        print("📚 Consulte README.md para mais informações.\n")
+        print("\nDica: Adapte estes exemplos para seu caso de uso específico.")
+        print("Consulte README.md para mais informações.\n")
         
     except Exception as e:
-        print(f"\n❌ Erro ao executar exemplos: {e}")
-        print("\n⚠️  Certifique-se de ter um modelo treinado em 'models/bert_classifier_final/'")
+        print(f"\nErro ao executar exemplos: {e}")
+        print("\n Certifique-se de ter um modelo treinado em 'models/bert_classifier_final/'")
         print("   Use os notebooks para treinar o modelo primeiro.\n")
         raise
 

@@ -18,13 +18,14 @@ Sistema completo para extração, processamento e classificação automática de
 
 ## 🎯 Visão Geral
 
-Esta pipeline automatiza o processo de classificação de seções de normativos técnicos ABNT em 5 categorias principais:
+Esta pipeline automatiza o processo de classificação de seções de normativos técnicos ABNT em 2 categorias principais:
 
 - **Requisito(s)**: Especificações técnicas obrigatórias
-- **Objetivo**: Propósito e escopo da norma
-- **Princípio**: Fundamentos e diretrizes gerais
-- **Significado**: Definições e terminologia
-- **Outros**: Outras seções do normativo
+- **Não requisito**: Que podem se encaixar nas seguintes categorias
+  - **Objetivo**: Propósito e escopo da norma
+  - **Princípio**: Fundamentos e diretrizes gerais
+  - **Significado**: Definições e terminologia
+  - **Outros**: Outras seções do normativo
 
 ### Arquitetura
 
